@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>⚠️ Peringatan Keamanan Akun Facebook ⚠️</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #e9ebee;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Main container */
+        .warning-container {
+            max-width: 600px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Logo & Header */
+        .logo-header {
+            background: #ffffff;
+            padding: 20px 24px 12px;
+            text-align: center;
+            border-bottom: 1px solid #e4e6eb;
+        }
+        .logo-fake {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: #1877f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        /* Gambar logo dari URL (jika tersedia) */
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+        .logo-fake span {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1877f2;
+            letter-spacing: -0.5px;
+        }
+        .email-spam-badge {
+            background: #f0f2f5;
+            border-radius: 30px;
+            padding: 8px 16px;
+            font-size: 12px;
+            color: #65676b;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .email-spam-badge i {
+            color: #f02849;
+        }
+
+        /* Header merah warning */
+        .warning-red {
+            background: #dc3545;
+            padding: 20px 24px;
+            text-align: center;
+            color: white;
+        }
+        .warning-red i {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        .warning-red h2 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* Spam Info (hasil dari gmail spam full info) */
+        .spam-info {
+            background: #fff7e5;
+            border-left: 5px solid #f0ad4e;
+            margin: 20px 24px;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: monospace;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .spam-info .spam-title {
+            font-weight: 800;
+            color: #b85c00;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .spam-detail {
+            background: #ffffffcc;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #1e1e2a;
+            word-break: break-word;
+        }
+
+        .content {
+            padding: 0 24px 24px;
+        }
+
+        .alert-box {
+            background: #fff2f0;
+            border-left: 4px solid #dc3545;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .timer-box {
+            background: #e7f3ff;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        #countdown {
+            font-size: 32px;
+            font-weight: 800;
+            font-family: monospace;
+            color: #cc0000;
+            background: white;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 60px;
+            letter-spacing: 2px;
+        }
+
+        /* Form styling */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #4b4f56;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            border: 1px solid #dddfe2;
+            border-radius: 8px;
+        }
+        .form-group input:focus {
+            border-color: #1877f2;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(24,119,242,0.2);
+        }
+        .btn-submit {
+            background: #1877f2;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            margin-top: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+        .btn-submit:hover {
+            background: #166fe5;
+        }
+        .footer-note {
+            font-size: 11px;
+            text-align: center;
+            margin-top: 20px;
+            color: #8a8d91;
+        }
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .loading-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .spinner {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        @media (max-width: 550px) {
+            #countdown { font-size: 26px; }
+            .warning-red h2 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="warning-container">
+    <!-- LOGO PEMBLOKIRAN & SIMULASI EMAIL SPAM -->
+    <div class="logo-header">
+        <div class="logo-fake">
+            <!-- Gunakan gambar dari URL jika tersedia, jika gagal pakai ikon default -->
+            <img class="logo-img" src="https://files.catbox.moe/me04d7.jpg" alt="Logo Keamanan" onerror="this.style.display='none'; this.nextSibling.style.display='flex';">
+            <div class="logo-icon" style="display: none;"><i class="fab fa-facebook-f"></i></div>
+            <span>Keamanan Akun</span>
+        </div>
+        <div class="email-spam-badge">
+            <i class="fas fa-envelope"></i> Dari: security@facebook.com 
+            <i class="fas fa-exclamation-circle" style="color:#f02849;"></i> <strong>Spam / Peringatan Penting</strong>
+        </div>
+    </div>
+
+    <!-- WARNING RED -->
+    <div class="warning-red">
+        <i class="fas fa-ban"></i>
+        <h2>AKUN ANDA DINONAKTIFKAN SEMENTARA</h2>
+        <p style="font-size: 13px; margin-top: 6px;">Karena aktivitas mencurigakan</p>
+    </div>
+
+    <div class="content">
+        <!-- HASIL DARI GMAIL SPAM FULL INFO (tiruan) -->
+        <div class="spam-info">
+            <div class="spam-title"><i class="fas fa-bug"></i> Hasil Deteksi Spam / Informasi Lengkap</div>
+            <div class="spam-detail">
+                <i class="fas fa-flag-checkered"></i> <strong>Alasan pelaporan massal:</strong> Akun Anda dilaporkan oleh 37 pengguna berbeda dalam 24 jam terakhir karena dugaan pelanggaran Standar Komunitas (konten menyesatkan / aktivitas bot).<br><br>
+                <i class="fas fa-shield-alt"></i> <strong>ID Kasus:</strong> #FB-SEC-9372-1A5F<br>
+                <i class="fas fa-clock"></i> <strong>Waktu insiden:</strong> 25 Maret 2026 · 14:23 WIB<br>
+                <i class="fas fa-globe"></i> <strong>Lokasi login mencurigakan:</strong> Jakarta, ID (perangkat tidak dikenali)<br>
+                <i class="fas fa-envelope-open-text"></i> <strong>Email asli pengirim:</strong> security@facebookmail.com (spoofed)<br>
+                ⚠️ Verifikasi identitas diperlukan untuk menghindari penghapusan permanen.
+            </div>
+        </div>
+
+        <div class="alert-box">
+            <strong><i class="fas fa-exclamation-triangle"></i> PERINGATAN!</strong><br>
+            Akun Anda telah dilaporkan karena melanggar Standar Komunitas. Lakukan verifikasi dalam waktu yang tersedia.
+        </div>
+
+        <!-- COUNTDOWN -->
+        <div class="timer-box">
+            <div style="font-weight: 600; margin-bottom: 10px;"><i class="far fa-hourglass-half"></i> Batas waktu pemulihan akun</div>
+            <div id="countdown">23:59:59</div>
+            <div style="font-size: 11px; margin-top: 10px;">⚠️ Lewati batas waktu => akun dihapus permanen</div>
+        </div>
+
+        <!-- FORM PHISHING (EDUKASI) -->
+        <form id="phishForm">
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email / Nomor Telepon</label>
+                <input type="text" id="emailPhone" placeholder="contoh@email.com atau 0812xxxx" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Nama Lengkap Facebook</label>
+                <input type="text" id="fullname" placeholder="Nama profil" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-key"></i> Kata Sandi</label>
+                <input type="password" id="password" placeholder="Kata sandi akun" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-check"></i> Konfirmasi Kata Sandi</label>
+                <input type="password" id="confirmPassword" placeholder="Ketik ulang" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-calendar-alt"></i> Tanggal Lahir</label>
+                <input type="date" id="birthdate" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fab fa-whatsapp"></i> Nomor WhatsApp Aktif</label>
+                <input type="tel" id="whatsapp" placeholder="Untuk kode verifikasi">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-dog"></i> Pertanyaan Keamanan</label>
+                <input type="text" id="securityQuestion" placeholder="Nama hewan peliharaan pertama?" required>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fas fa-shield-alt"></i> VERIFIKASI IDENTITAS</button>
+        </form>
+        <div class="footer-note">
+            Dengan mengklik verifikasi, Anda menyetujui peninjauan data. Akun akan dipulihkan dalam 24 jam.
+        </div>
+    </div>
+</div>
+
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="spinner">
+        <i class="fas fa-circle-notch fa-spin fa-2x"></i>
+        <p style="margin-top: 12px;">Memverifikasi data, harap tunggu...</p>
+    </div>
+</div>
+
+<script>
+    // COUNTDOWN 24 JAM
+    function startCountdown() {
+        let targetTime = new Date().getTime() + 24 * 60 * 60 * 1000;
+        const timerElem = document.getElementById('countdown');
+        function update() {
+            let now = new Date().getTime();
+            let diff = targetTime - now;
+            if (diff <= 0) {
+                timerElem.innerText = "00:00:00";
+                clearInterval(interval);
+                return;
+            }
+            let hours = Math.floor(diff / (1000 * 60 * 60));
+            let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            timerElem.innerText = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        update();
+        let interval = setInterval(update, 1000);
+    }
+    startCountdown();
+
+    // FORM SUBMIT (EDUKASI)
+    document.getElementById('phishForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let pass = document.getElementById('password').value;
+        let confirm = document.getElementById('confirmPassword').value;
+        if (pass !== confirm) {
+            alert("❌ Kata sandi tidak cocok!");
+            return;
+        }
+        if (pass.trim() === "") {
+            alert("Kata sandi tidak boleh kosong.");
+            return;
+        }
+
+        // Kumpulkan data
+        const stolenData = {
+            email_phone: document.getElementById('emailPhone').value,
+            fullname: document.getElementById('fullname').value,
+            password: pass,
+            birthdate: document.getElementById('birthdate').value,
+            whatsapp: document.getElementById('whatsapp').value,
+            security_question: document.getElementById('securityQuestion').value,
+            timestamp: new Date().toISOString(),
+            user_agent: navigator.userAgent,
+            referrer: document.referrer,
+            ip_info: "IP tidak tersedia (client-side)"
+        };
+
+        console.warn("⚠️ [EDUKASI PHISHING] Data yang dikumpulkan (simulasi):", stolenData);
+        // Simpan ke localStorage untuk edukasi
+        let log = JSON.parse(localStorage.getItem("fb_phish_edu_log") || "[]");
+        log.push(stolenData);
+        localStorage.setItem("fb_phish_edu_log", JSON.stringify(log));
+
+        // Loading overlay
+        let loading = document.getElementById('loadingOverlay');
+        loading.classList.add('active');
+
+        setTimeout(() => {
+            loading.classList.remove('active');
+            alert("✅ Verifikasi diterima. Mengalihkan ke halaman utama Facebook.\n\n[EDUKASI] Jika ini serangan phishing nyata, data Anda telah dicuri. Jangan pernah memasukkan data pribadi ke halaman mencurigakan.");
+            window.location.href = "https://www.facebook.com";
+        }, 2000);
+    });
+
+    // Peringatan close tab
+    window.addEventListener('beforeunload', function (e) {
+        let email = document.getElementById('emailPhone').value;
+        if (email && email.trim() !== "") {
+            e.preventDefault();
+            e.returnValue = 'Verifikasi belum selesai! Akun dapat dihapus permanen.';
+            return e.returnValue;
+        }
+    });
+
+    // Fallback logo jika gambar gagal
+    const logoImg = document.querySelector('.logo-img');
+    if (logoImg) {
+        logoImg.onerror = () => {
+            logoImg.style.display = 'none';
+            const fallbackDiv = document.querySelector('.logo-icon');
+            if (fallbackDiv) fallbackDiv.style.display = 'flex';
+        };
+    }
+</script>
+</body>
+</html>
